@@ -43,6 +43,32 @@ Add `node_modules/` and `build/` to `.gitignore`.
 
 Number figures by chapter (`Figure 3-2`) in the text itself. [concepts.md](concepts.md) covers what a caption says and how large a figure's labels must be.
 
+### Cover
+
+The cover is a label set, not prose. Fill the four divs in this form:
+
+| Div | Content |
+|---|---|
+| `cover-kicker` | The series name, such as `Inside Acme` |
+| `cover-title` | The subject, one or two words |
+| `cover-sub` | One line that says what the book is for, written for a person |
+| `cover-meta` | A `cover-date` div with the snapshot date, set at the left, and a `cover-sources` div set at the right: a `cover-label` div that reads `Sources`, then one repository per line |
+
+```html
+<div class="cover-meta">
+<div class="cover-date">November 24, 2026</div>
+<div class="cover-sources">
+<div class="cover-label">Sources</div>
+
+`acme/api`<br>
+`acme/web`
+
+</div>
+</div>
+```
+
+Write the date once, as month name, day, year. Leave a blank line after the `cover-label` div and another before the closing `</div>` lines, so that the repository lines are read as Markdown. Write each repository as `owner/name` in code font, ending every line but the last with `<br>`. The cover names repositories only. [content.md](content.md) says where to record the commit, version, and verification method: once, in the front matter.
+
 ## Layout
 
 - The trim size is 7.5 × 9.25 in, with mirrored margins and a wider inside margin.

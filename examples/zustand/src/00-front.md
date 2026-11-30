@@ -7,11 +7,13 @@
 <div class="cover-sub">Stores, selectors, middleware, and persistence with the pmndrs Zustand library</div>
 
 <div class="cover-meta">
+<div class="cover-date">October 22, 2026</div>
+<div class="cover-sources">
+<div class="cover-label">Sources</div>
 
-Covers Zustand 5.0.16 (tag v5.0.16, commit 382d29c)
+`pmndrs/zustand`
 
-An unofficial, independently written guide. Not affiliated with or endorsed by pmndrs or the Zustand maintainers.
-
+</div>
 </div>
 </div>
 
@@ -26,8 +28,6 @@ An unofficial, independently written guide. Not affiliated with or endorsed by p
 # Preface {.unnumbered}
 
 Zustand is a small state-management library from the pmndrs collective. A Zustand store holds application state outside the React component tree. Components read it through hooks, and plain JavaScript reads and updates it through a handful of methods. This book explains how a store computes and announces each update, how React components subscribe to it, and how the bundled middleware changes that behavior. It then teaches the common tasks and specifies the contract of each public function for lookup.
-
-The book is unofficial. It was written independently of the Zustand project, and the maintainers have not reviewed it.
 
 ## Who this book is for
 

@@ -7,9 +7,13 @@
 <div class="cover-sub">A sample book that exercises every layout feature</div>
 
 <div class="cover-meta">
+<div class="cover-date">November 24, 2026</div>
+<div class="cover-sources">
+<div class="cover-label">Sources</div>
 
-Replace this front matter with your own.
+`acme/widgets`
 
+</div>
 </div>
 </div>
 

@@ -7,10 +7,13 @@
 <div class="cover-sub">Agent Skills and the skills CLI</div>
 
 <div class="cover-meta">
+<div class="cover-date">October 19, 2026</div>
+<div class="cover-sources">
+<div class="cover-label">Sources</div>
 
-Covers skills 1.7.4 (tag <code>v1.7.4</code>), commit <code>a80e4c9</code>.<br>
-Unofficial and independently written. Not affiliated with, endorsed by, or reviewed by Vercel or the maintainers of skills.
+`vercel-labs/skills`
 
+</div>
 </div>
 </div>
 
