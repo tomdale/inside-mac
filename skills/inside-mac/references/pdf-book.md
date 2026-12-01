@@ -52,22 +52,13 @@ The cover is a label set, not prose. Fill the four divs in this form:
 | `cover-kicker` | The series name, such as `Inside Acme` |
 | `cover-title` | The subject, one or two words |
 | `cover-sub` | One line that says what the book is for, written for a person |
-| `cover-meta` | A `cover-date` div with the snapshot date, set at the left, and a `cover-sources` div set at the right: a `cover-label` div that reads `Sources`, then one repository per line |
+| `cover-meta` | The snapshot date, written once as month name, day, year |
 
 ```html
-<div class="cover-meta">
-<div class="cover-date">November 24, 2026</div>
-<div class="cover-sources">
-<div class="cover-label">Sources</div>
-
-`acme/api`<br>
-`acme/web`
-
-</div>
-</div>
+<div class="cover-meta">November 24, 2026</div>
 ```
 
-Write the date once, as month name, day, year. Leave a blank line after the `cover-label` div and another before the closing `</div>` lines, so that the repository lines are read as Markdown. Write each repository as `owner/name` in code font, ending every line but the last with `<br>`. The cover names repositories only. [content.md](content.md) says where to record the commit, version, and verification method: once, in the front matter.
+Record the source commit, version, and verification method once, in the front matter ([content.md](content.md)).
 
 ## Layout
 

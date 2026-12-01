@@ -6,15 +6,7 @@
 
 <div class="cover-sub">Stores, selectors, middleware, and persistence with the pmndrs Zustand library</div>
 
-<div class="cover-meta">
-<div class="cover-date">October 22, 2026</div>
-<div class="cover-sources">
-<div class="cover-label">Sources</div>
-
-`pmndrs/zustand`
-
-</div>
-</div>
+<div class="cover-meta">October 22, 2026</div>
 </div>
 
 <div class="toc-page">

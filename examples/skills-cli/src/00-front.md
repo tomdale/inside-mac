@@ -6,15 +6,7 @@
 
 <div class="cover-sub">Agent Skills and the skills CLI</div>
 
-<div class="cover-meta">
-<div class="cover-date">October 19, 2026</div>
-<div class="cover-sources">
-<div class="cover-label">Sources</div>
-
-`vercel-labs/skills`
-
-</div>
-</div>
+<div class="cover-meta">October 19, 2026</div>
 </div>
 
 <div class="toc-page">
