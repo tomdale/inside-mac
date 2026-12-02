@@ -12,30 +12,33 @@ Mention a strength only when it establishes a pattern worth reusing or offsets a
 
 ## 1. Reader contract ([architecture.md](architecture.md), [content.md](content.md))
 
-- [ ] Audience, assumed knowledge, scope, and exclusions are stated.
-- [ ] The audience is the builder, or a different audience is named in the roadmap.
-- [ ] Runtime, package or API version, platform, and support status are visible.
-- [ ] Prerequisites include permissions, setup, and prior concepts.
-- [ ] Roadmaps say who should read each chapter, what readers will be able to do, and what they can skip.
+- [ ] Audience, assumed competence, scope, and exclusions are stated concretely, and prose addresses the reader directly as "you."
+- [ ] The preface routes readers with a two-column `What to Read` table (`When you are…` or `If you want to…` and `Read…`), using concrete reader goals in terms the reader already knows rather than template category nouns (`invariants`, `contracts`, `extension points`, `observed behavior`).
+- [ ] Every reading route matches the document's headings and lists every section each goal needs, including every reference or supporting section that workflow depends on.
+- [ ] Cover decks, `About This Book`, and chapter openings state the system's central purpose at high altitude without listing internal variants, union types, or adapters.
+- [ ] Applicable runtime, package or API version, platform, and support status are stated where readers act on them (Chapter 1, procedure setup, or reference metadata).
+- [ ] Source commits and verification notes live in the project README or metadata file, not in the preface.
+- [ ] Narrative, concept, task, and operating chapters open with a bold-lead roadmap (`Read this chapter if:`, optional `Before you begin:` for chapters beyond Chapter 1, optional `In this chapter you will:`), keeping roadmaps focused on reading navigation and placing active setup requirements in Chapter 1 or at the procedure.
 
-## 2. Structure ([architecture.md](architecture.md))
+## 2. Structure and headings ([architecture.md](architecture.md))
 
 - [ ] Concepts precede the procedures that depend on them, and the common path precedes variants and internals.
 - [ ] Concept, task, and reference material are separated at the unit this book uses: inside each chapter when each chapter covers one subsystem, across chapters when one system spans the book.
+- [ ] Headings follow one parallel grammar per chapter kind: direct subject titles and parallel noun-phrase H2s in concept chapters, gerund H2s in task chapters, diagnostic topic H2s with symptom H3s in operating chapters, and short lookup nouns in reference chapters.
+- [ ] Optional or advanced scope is stated inline at the start of the section itself.
 - [ ] No section restates the model or a contract that another section owns.
 - [ ] Chapters end after their last substantive section, or with an interface summary of linked names. A prose recap is a finding.
-- [ ] Next-reading guidance lives in roadmaps or one-line pointers.
-- [ ] Each chapter is within its word budget, met by cutting topics and enumerations rather than by compressing prose.
+- [ ] Length is controlled by cutting repetition, boilerplate, stale detail, and enumerations that belong behind source links, never by compressing prose.
 
 ## 3. Content and sources ([content.md](content.md))
 
-- [ ] Implementation detail appears only where it explains a contract, a correctness boundary, or a failure the builder handles.
+- [ ] Implementation detail appears only where it explains a contract, a correctness boundary, or a failure the caller handles.
 - [ ] Narrative carries durable content. Paths, names, and constants appear as links or reference rows only where a reader acts on them.
 - [ ] Transient detail is absent, apart from short "Current state" notes that name the version or date they describe and change what a reader does now.
 - [ ] No hand-copied declarations, field lists, status codes, or error enumerations that the source or generated docs define. The entries that matter are explained, and the rest are linked.
 - [ ] Source links point to the default branch, or to a commit permalink only where the text depends on specific lines.
-- [ ] Claims are stated as facts. No prose quotes or attributes READMEs, design documents, or code comments, and none narrates the research.
-- [ ] Claims a reader would act on that could not be verified are marked.
+- [ ] Claims are stated as facts. No prose quotes or attributes READMEs, design documents, commit messages, or code comments, and none narrates the research.
+- [ ] Claims a reader would act on that could not be verified are marked **Inferred** (not hedged with "likely" or "probably"); unverifiable claims that do not affect reader action are omitted.
 
 ## 4. Concepts ([concepts.md](concepts.md))
 
@@ -44,12 +47,12 @@ Mention a strength only when it establishes a pattern worth reusing or offsets a
 - [ ] Components, ownership, lifecycle, state, and data flow are explained, and invariants and non-goals are explicit.
 - [ ] Analogies state where they stop applying.
 - [ ] Each figure shows a relationship, has a caption that states its lesson, and has alt text.
-- [ ] Figures are legible in the rendered output: labels at about 5.5 pt or larger, sequence diagrams with about five participants or fewer, long chains laid out top to bottom.
-- [ ] Advanced detail is labeled by audience and can be skipped.
+- [ ] Figures are legible in the rendered output: labels at about 5.5 pt or larger, sequence diagrams with about five participants or fewer, long chains laid out top to bottom (`flowchart TB`), roughly 12 nodes or fewer.
 
 ## 5. Tasks ([task-guides.md](task-guides.md))
 
 - [ ] Each heading names a reader goal, with preconditions and an observable outcome.
+- [ ] Procedure-specific accounts, permissions, and versions appear right where the procedure begins.
 - [ ] Steps follow the lifecycle, and the first path uses the minimum useful interface.
 - [ ] Code includes setup, imports, realistic values, error handling, cleanup, and verification.
 - [ ] Examples are tested under named versions or labeled as pseudocode.
@@ -72,7 +75,8 @@ Mention a strength only when it establishes a pattern worth reusing or offsets a
 - [ ] Requirements state their reason or consequence, and caveats appear at the decision point.
 - [ ] Callouts match their meaning; each warning names the consequence and a safer action.
 - [ ] Sentences read correctly the first time: no chained conditions, dropped connectives, or headings folded into bold run-in labels.
-- [ ] Generated-sounding patterns from voice-and-tone.md do not accumulate. Report clusters and repeated habits; a single legitimate use is not a finding.
+- [ ] Prose paragraphs make one main claim (flag paragraphs over about 120 words to split by claim).
+- [ ] Generated-sounding patterns from voice-and-tone.md (including em dashes) do not accumulate. Report clusters and repeated habits; a single legitimate use is not a finding.
 - [ ] No promotion, blame, moralizing, or "simple" and "easy."
 
 ## 8. Navigation and accessibility ([architecture.md](architecture.md))
@@ -81,7 +85,7 @@ Mention a strength only when it establishes a pattern worth reusing or offsets a
 - [ ] Cross-links say why the destination matters and connect concept, task, reference, and recovery.
 - [ ] Compatibility metadata is structured and noted locally where behavior differs.
 - [ ] Tables have headers, diagrams do not rely on color alone, and code and callouts use semantic markup.
-- [ ] Glossary entries define terms operationally, with See also and Compare links.
+- [ ] Glossary entries define terms operationally, with See also and Compare links; appendixes contain only reader lookup material.
 - [ ] None of the aged practices listed in [SKILL.md](../SKILL.md) appears.
 
 ## Write the review

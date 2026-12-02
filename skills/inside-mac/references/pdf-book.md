@@ -35,6 +35,7 @@ Add `node_modules/` and `build/` to `.gitignore`.
 | Chapter | `# Title` | New page, "Chapter N" label, rule, running head |
 | Unnumbered front matter | `# Preface {.unnumbered}` | Chapter opener without a number |
 | Appendix | `# Glossary {.appendix}` | "Appendix A", "Appendix B", and so on |
+| Roadmap | Contiguous bold-lead paragraphs (`**Read this chapter if:**`, `**Before you begin:**`, `**In this chapter you will:**`) and their lists before the first `##` heading | Banded navigation block under the opening paragraph |
 | Section | `## Heading`, `### Heading` | Ruled sans-serif section heads |
 | Callout | `> [!NOTE]`, `> [!IMPORTANT]`, or `> [!WARNING]`, followed by `>` lines | Labeled box with a left rule |
 | Figure | A paragraph starting `**Figure N-M: Caption.**` directly followed by a ` ```mermaid ` block | Captioned figure kept on one page |
@@ -49,33 +50,33 @@ The cover is a label set, not prose. Fill the four divs in this form:
 
 | Div | Content |
 |---|---|
-| `cover-kicker` | The series name, such as `Inside Acme` |
-| `cover-title` | The subject, one or two words |
-| `cover-sub` | One line that says what the book is for, written for a person |
-| `cover-meta` | The snapshot date, written once as month name, day, year |
+| `cover-kicker` | The series name (and volume number when part of a series), such as `Inside Acme` |
+| `cover-title` | The subject, concise and direct |
+| `cover-sub` | One short concrete noun phrase (roughly 6 to 12 words), sentence-cased, with no trailing period, answering "What is this system?" |
+| `cover-meta` | The snapshot month and year (or date), such as `November 2026` or `November 24, 2026` |
 
 ```html
-<div class="cover-meta">November 24, 2026</div>
+<div class="cover-meta">November 2026</div>
 ```
 
-Record the source commit, version, and verification method once, in the front matter ([content.md](content.md)).
+Record source commits and versions in the project's `README.md` or metadata file rather than on the cover or in the preface ([content.md](content.md)).
 
 ## Layout
 
-- The trim size is 7.5 × 9.25 in, with mirrored margins and a wider inside margin.
+- The trim size is 7.5 × 9.25 in, with symmetric `0.925in` horizontal margins for clean single-column PDF reading. For a two-sided bound print edition, add `@page :left` with mirrored inside/outside margins in `style.css`.
 - Body text is Palatino. Headings, tables, and running heads are Helvetica Neue. Code is Menlo.
-- Page numbers sit on the outside edge. The running head shows the chapter label on the left and the chapter title on the right, and is hidden on chapter-opening pages.
+- Running heads show the chapter label on the left and the chapter title on the right, and are hidden on chapter-opening pages. Footers show the book title on the left and the page number on the right.
 - A chapter starts on the next page, which can be a left-hand page, so the book has fewer blank pages.
-- A page holds about 220 words of a typical technical chapter once code listings, tables, figures, and chapter openings are counted. Multiply a page budget by 220 to get a word budget.
+- A page holds about 220 words of a typical technical chapter once code listings, tables, figures, and chapter openings are counted, which is useful when estimating page counts from drafts.
 
 Make visual changes in `style.css` rather than `build.mjs`. Change `@page size` and the margins together.
 
 ## Verify the output
 
 1. Read the page count the build prints.
-2. Read the figure report that follows it. The build measures each Mermaid figure after pagination and lists, by page and figure number, every figure whose smallest label renders below 5.5 pt. Set `MIN_FIGURE_PT` to change the threshold, and set `STRICT_FIGURES=1` to make the build exit with an error when any figure is listed. Redesign each listed figure as concepts.md describes, even when that adds a page.
+2. Read the figure report that follows it. The build measures each Mermaid figure after pagination and lists, by page and figure number, every figure whose smallest label renders below 5.5 pt. Set `MIN_FIGURE_PT` to change the threshold, and set `STRICT_FIGURES=1` to make the build exit with an error when any figure is listed. Redesign each listed figure as [concepts.md](concepts.md) describes, even when that adds a page.
 3. Rasterize a few pages (`pdftoppm -r 60 -png book.pdf pages/p`) and inspect the cover, the table of contents, one chapter opener, every figure, and one page with a wide table.
-4. Confirm that no figure is separated from its caption, that the table of contents shows page numbers, and that no Mermaid block rendered as raw text. Raw text means a syntax error; look for `pageerror` in the build output.
+4. Confirm that no figure is separated from its caption, that the table of contents shows page numbers with no stranded chapter entries, and that no Mermaid block rendered as raw text. Raw text means a syntax error; look for `pageerror` in the build output.
 
 To check text outside Mermaid figures, such as an image or a wide table, run `pdftotext -bbox -f N -l N book.pdf -` for the page. Each word's height (`yMax - yMin`) is about 1.15 times its font size in points.
 

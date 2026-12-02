@@ -3,16 +3,11 @@
 
 @page {
   size: 7.5in 9.25in;
-  margin: 0.85in 0.8in 0.85in 1.05in;
+  margin: 0.85in 0.925in;
   @top-left { content: string(chapter-label); font: 8pt "Helvetica Neue", Helvetica, sans-serif; color: #555; }
   @top-right { content: string(chapter-title); font: 8pt "Helvetica Neue", Helvetica, sans-serif; color: #555; }
   @bottom-right { content: counter(page); font: 600 8.5pt "Helvetica Neue", Helvetica, sans-serif; }
   @bottom-left { content: "__BOOK_TITLE__"; font: 7.5pt "Helvetica Neue", Helvetica, sans-serif; color: #888; }
-}
-@page :left {
-  margin: 0.85in 1.05in 0.85in 0.8in;
-  @bottom-left { content: counter(page); font: 600 8.5pt "Helvetica Neue", Helvetica, sans-serif; color: #000; }
-  @bottom-right { content: "__BOOK_TITLE__"; font: 7.5pt "Helvetica Neue", Helvetica, sans-serif; color: #888; }
 }
 @page cover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-right { content: none } }
 
@@ -37,7 +32,7 @@ h2.toc-title { font: 700 22pt "Helvetica Neue", Helvetica, sans-serif; border-bo
 ul.toc { list-style: none; padding: 0; margin: 0; }
 ul.toc li a { display: flex; align-items: baseline; }
 ul.toc li a::after { content: target-counter(attr(href url), page); margin-left: auto; padding-left: 8pt; font-family: "Helvetica Neue", Helvetica, sans-serif; }
-li.toc-1 { margin-top: 7pt; font: 700 9.5pt "Helvetica Neue", Helvetica, sans-serif; }
+li.toc-1 { margin-top: 7pt; font: 700 9.5pt "Helvetica Neue", Helvetica, sans-serif; break-after: avoid; }
 li.toc-1 .toc-label { width: 0.95in; flex: none; color: #666; font-weight: 500; }
 li.toc-2 { font-size: 8.8pt; padding-left: 0.95in; color: #222; }
 li.toc-2 a::after { font-size: 8.5pt; color: #444; }
@@ -55,8 +50,17 @@ h2 { font: 700 14.5pt/1.2 "Helvetica Neue", Helvetica, sans-serif; margin: 22pt 
 h3 { font: 700 11pt/1.25 "Helvetica Neue", Helvetica, sans-serif; margin: 15pt 0 5pt; break-after: avoid; }
 h4 { font: 700 9.8pt "Helvetica Neue", Helvetica, sans-serif; margin: 11pt 0 4pt; break-after: avoid; }
 
-/* Roadmap paragraphs right after chapter titles */
+/* Opening lede paragraph and hairline-banded chapter roadmap */
 section[class$="-start"] + p { font-size: 11pt; line-height: 1.4; }
+.roadmap { margin: 11pt 0 14pt; padding: 0; border: 0.5pt solid #d4d4d4; border-top: 1.5pt solid #111;
+  background: #f8f8f8; break-inside: avoid; font-size: 9.1pt; line-height: 1.44; }
+.roadmap-band { padding: 7.5pt 11.5pt; border-bottom: 0.45pt solid #e2e2e2; }
+.roadmap-band:last-child { border-bottom: 0; }
+.roadmap-band p { margin: 0; }
+.roadmap-band p > strong:first-child { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 8.6pt; font-weight: 700;
+  color: #111; letter-spacing: -0.005em; }
+.roadmap-band ul, .roadmap-band ol { margin: 4pt 0 0; padding-left: 1.25em; list-style: square; }
+.roadmap-band li { margin: 0.16em 0; }
 
 ul, ol { margin: 0 0 0.7em; padding-left: 1.35em; }
 li { margin: 0.15em 0; }

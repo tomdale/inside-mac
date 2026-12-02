@@ -112,10 +112,68 @@ const marked = new Marked({
   },
 });
 
+const ROADMAP_BOLD =
+  /^\*\*(Before you begin|Read this (?:chapter|appendix|part|section)|In this (?:chapter|appendix))\b/i;
+
+// Group contiguous chapter-opening roadmap bands ("Read this chapter if:",
+// "Before you begin:", "In this chapter you will:", plus any list following
+// each lead) into <div class="roadmap-band"> blocks inside <aside class="roadmap">.
+function wrapRoadmaps(tokens) {
+  const out = [];
+  let i = 0;
+  while (i < tokens.length) {
+    const tok = tokens[i];
+    out.push(tok);
+    i++;
+    if (tok.type !== 'heading' || tok.depth !== 1) continue;
+    let introEnd = i;
+    while (introEnd < tokens.length && tokens[introEnd].type !== 'heading') introEnd++;
+    const intro = tokens.slice(i, introEnd);
+    const nonSpace = intro.map((t, idx) => ({ t, idx })).filter(({ t }) => t.type !== 'space');
+    const startNs = nonSpace.findIndex(
+      ({ t }) => t.type === 'paragraph' && ROADMAP_BOLD.test(t.raw.trim()),
+    );
+    if (startNs === -1) {
+      out.push(...intro);
+      i = introEnd;
+      continue;
+    }
+    let endNs = startNs;
+    while (endNs + 1 < nonSpace.length) {
+      const next = nonSpace[endNs + 1].t;
+      const prev = nonSpace[endNs].t;
+      if (
+        (next.type === 'paragraph' && ROADMAP_BOLD.test(next.raw.trim())) ||
+        (next.type === 'list' && prev.type === 'paragraph')
+      ) {
+        endNs++;
+      } else {
+        break;
+      }
+    }
+    const startIdx = nonSpace[startNs].idx;
+    const endIdx = nonSpace[endNs].idx;
+    out.push(...intro.slice(0, startIdx));
+    out.push({ type: 'html', raw: '<aside class="roadmap">\n', text: '<aside class="roadmap">\n', block: true });
+    for (let k = startNs; k <= endNs; k++) {
+      const cur = nonSpace[k].t;
+      out.push({ type: 'html', raw: '<div class="roadmap-band">\n', text: '<div class="roadmap-band">\n', block: true });
+      out.push(cur);
+      if (k + 1 <= endNs && nonSpace[k + 1].t.type === 'list') out.push(nonSpace[++k].t);
+      out.push({ type: 'html', raw: '</div>\n', text: '</div>\n', block: true });
+    }
+    out.push({ type: 'html', raw: '</aside>\n', text: '</aside>\n', block: true });
+    out.push(...intro.slice(endIdx + 1));
+    i = introEnd;
+  }
+  return out;
+}
+
 let body = '';
 for (const file of files) {
   const md = convertCallouts(await readFile(path.join(srcDir, file), 'utf8'));
-  body += `<div class="file file-${file.replace(/\.md$/, '')}">${marked.parse(md)}</div>\n`;
+  const tokens = wrapRoadmaps(marked.lexer(md));
+  body += `<div class="file file-${file.replace(/\.md$/, '')}">${marked.parser(tokens)}</div>\n`;
 }
 
 const tocHtml =

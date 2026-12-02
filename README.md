@@ -2,7 +2,7 @@
 
 An agent skill for writing technical documentation in the style of Apple's **Inside Macintosh**, updated for modern APIs, SDKs, CLIs, and web docs, plus a pipeline that renders the result as a print-quality PDF book.
 
-*Inside Macintosh* (1985–1994) is still one of the best-taught developer documentation series. It separates concepts from tasks from reference. It tells each reader what they can skip. It puts warnings at the point of danger, and it specifies every contract completely. The `inside-mac` skill captures those techniques and drops what hasn't aged well: page references, Pascal-first examples, global result codes, and hedged sample code.
+*Inside Macintosh* (1985–1994) is still one of the best-taught developer documentation series. It separates concepts from tasks from reference, routes each reader directly to the chapters their goal needs, puts warnings at the point of danger, and specifies every contract completely. The `inside-mac` skill captures those techniques and drops what hasn't aged well: page references, Pascal-first examples, global result codes, and hedged sample code.
 
 ## Examples
 
@@ -41,11 +41,11 @@ was produced and which version and commit of `skills` it documents.
 
 | Reference | Use it to |
 |---|---|
-| [`architecture.md`](skills/inside-mac/references/architecture.md) | Plan a book or documentation set: concept, task, and reference separation, reader roadmaps, cross-links, length budgets |
+| [`architecture.md`](skills/inside-mac/references/architecture.md) | Plan a book or documentation set: concept, task, and reference separation, parallel headings, reader roadmaps, cross-links |
 | [`content.md`](skills/inside-mac/references/content.md) | Decide audience and depth, keep the text durable, and turn code, READMEs, and design documents into stated facts |
 | [`voice-and-tone.md`](skills/inside-mac/references/voice-and-tone.md) | Write precise, readable prose: modal verbs, rules with their reasons, callouts, and patterns that read as generated |
-| [`concepts.md`](skills/inside-mac/references/concepts.md) | Write "About X" material: mental models, vocabulary, lifecycles, legible figures |
-| [`task-guides.md`](skills/inside-mac/references/task-guides.md) | Write "Using X" guides: one example that grows step by step, failure paths, verification |
+| [`concepts.md`](skills/inside-mac/references/concepts.md) | Write concept chapters and sections: mental models, vocabulary, lifecycles, legible figures |
+| [`task-guides.md`](skills/inside-mac/references/task-guides.md) | Write task guides: one example that grows step by step, failure paths, verification |
 | [`api-reference.md`](skills/inside-mac/references/api-reference.md) | Write reference entries: parameters, completion states, behavior, errors, and related entries |
 | [`review.md`](skills/inside-mac/references/review.md) | Check a draft against the style |
 | [`pdf-book.md`](skills/inside-mac/references/pdf-book.md) | Render Markdown as a paginated PDF with the pipeline in [`assets/`](skills/inside-mac/assets) |
@@ -69,9 +69,9 @@ Then ask your agent something like:
 
 An agent using the skill typically produces:
 
-- a **preface** that states the audience, supported versions, what to read for each goal, what to skip, and the conventions used;
-- **chapters** that open with a roadmap ("Read this chapter if…", "In this chapter you will…"), explain the model before the calls, teach the common path with a tested example, and specify the behavioral contract. Concept, task, and reference material stay separate: across the book when it documents one system, inside each chapter when each chapter documents its own subsystem;
-- **appendixes** with a glossary, error index, limits, and known gaps.
+- a **preface** with a concise summary, a two-column `What to Read` table mapping concrete reader goals to chapters, and typographic conventions;
+- **chapters** that open with a bold-lead roadmap (`Read this chapter if:`, optional `Before you begin:`, optional `In this chapter you will:`), explain the model before the calls, teach the common path with a tested example, and specify the behavioral contract, separating concepts, tasks, and reference across the book for one system or inside each chapter when each chapter documents its own subsystem;
+- **appendixes** with a glossary and lookup indexes readers return to across chapters (errors, limits, configuration keys, CLI summary).
 
 The PDF pipeline then lays it out at 7.5 × 9.25 in with Palatino body text and Helvetica headings, like the 1990s series.
 

@@ -1,6 +1,6 @@
 # Write with precise, practical authority
 
-Address the reader as "you" in instructions. Make the product, runtime, function, or command the subject when you describe behavior. Write formally enough to be dependable and directly enough to act on.
+Address the reader directly as "you" in instructions and state each task plainly ("To add a configuration key, …"). Make the product, runtime, function, or command the subject when you describe behavior. Write formally enough to be dependable and directly enough to act on.
 
 ## Use the core sentence pattern
 
@@ -82,7 +82,7 @@ Be candid about boundaries. Say what the interface does not do, what an example 
 
 ## Keep prose readable at any length
 
-A length target is met by choosing less material ([architecture.md](architecture.md) describes how). Packing the same material into fewer words costs the reader more time than it saves on the page.
+Control length by removing repetition and enumerations ([architecture.md](architecture.md) describes how). Packing the same material into fewer words costs the reader more time than it saves on the page.
 
 - Write each sentence so that it reads correctly the first time. Split a sentence that chains several conditions, or one that a reader would need to read twice.
 - Keep the connectives that carry the logic: "because," "so," "unless," "after," "which means."
@@ -90,11 +90,13 @@ A length target is met by choosing less material ([architecture.md](architecture
 - Keep the reason behind each rule. A rule stated without its reason cannot be applied to a case the writer did not foresee.
 - Start task steps with an imperative verb: Install, Create, Call, Verify. Put a controlling condition first: "If the response is `429`, wait…"
 - Name the actor. Use active voice when "it," "this," or a passive verb would leave ownership unclear.
-- Give each paragraph one main claim, and keep paragraphs short.
+- Give each paragraph one main claim, and keep paragraphs short. A prose paragraph over about 120 words usually holds two claims; split it where the claim changes.
 
 ## Remove patterns that read as generated
 
-Readers discount text that sounds machine-written, and these patterns also blur what is being claimed. Any one of them can be legitimate in its place. Their density is the signal: several in a paragraph, or the same one on every page. Fix an instance by rewriting the sentence to state its claim plainly. Swapping in a synonym leaves the pattern in place.
+Readers discount text that sounds machine-written, and these patterns also blur what is being claimed. Any single use can be legitimate in its place; their density is the signal (several in a paragraph, or the same habit on every page). Fix an instance by rewriting the sentence to state its claim plainly. Swapping in a synonym leaves the pattern in place.
+
+- Em dashes used as parenthetical pauses or reveals; use commas, parentheses, colons, or two sentences.
 
 - Negative contrast ("X, not Y"; "not just X, but Y") where readers hold no such misconception.
 - A colon that sets up a reveal: "The answer is simple: caching."
@@ -102,13 +104,13 @@ Readers discount text that sounds machine-written, and these patterns also blur 
 - Symmetric sentence pairs built for rhythm rather than meaning.
 - Aphoristic closing lines that restate a paragraph as a maxim.
 - Trailing participles that editorialize: ", making it ideal for…", ", ensuring that…".
-- A bold lead-in on every bullet.
-- Absolutes used for emphasis ("always," "never," "every," "completely") where the claim is not absolute.
-- Importance markers: "key," "crucial," "critical," "notably," "importantly," "note that."
-- Drama words: "quietly," "genuinely," "truly," "load-bearing," "under the hood."
-- Stock vocabulary: "delve," "leverage," "robust," "seamless," "streamline," and "surface" as a verb.
-- Stacked "therefore," "thus," and "hence."
-- Narrative transitions: "This is where X comes in," "Enter X," "Let's take a look at…".
+- A bold lead-in on every bullet; reserve bold lead-in labels for true run-in definitions.
+- Absolutes and intensifiers used for emphasis ("only," "exactly," "always," "never," "every," "completely," "real" as in "the real problem") where the claim is not an exact bound.
+- Importance markers: "key," "crucial," "critical," "notably," "importantly," "it is worth noting," "note that."
+- Drama words: "quietly," "silently" (unless no log or error is produced), "genuinely," "truly," "load-bearing," "under the hood," "the heart of."
+- Stock vocabulary: "delve," "leverage," "robust," "seamless," "streamline," "landscape," "navigate," "unlock," "foster," "pivotal," "tapestry," and "surface," "land," or "shape" as verbs.
+- Stacked "therefore," "thus," and "hence" (for a real consequence, use "so" or no connective).
+- Narrative transitions: "This is where X comes in," "Enter X," "Here is why," "In other words," "Let's take a look at…".
 
 ## Edit in three passes
 

@@ -1,18 +1,18 @@
 # Explain the system before the calls
 
-An About section explains a model that lets readers predict how a system behaves before they copy any code. Option lists and entry-by-entry detail belong in the reference.
+A concept chapter or section explains a model that lets readers predict how a system behaves before they copy any code. Option lists and entry-by-entry detail belong in the reference.
 
 ## Start with the reader's problem
 
 Answer these questions in the first screenful:
 
-- What problem does X solve, and when should a reader use it?
-- Where does X sit in the larger system?
-- What does X deliberately not do?
+- What problem does the system solve, and when should you use it?
+- Where does it sit in the larger system?
+- What does it deliberately not do?
 - What is the smallest mental model that predicts its behavior?
 
 ```markdown
-# About event streams
+# Event Streams
 
 An event stream delivers an ordered sequence of changes from a producer to one
 or more consumers. Use a stream when consumers must react to a change without
@@ -94,5 +94,5 @@ A figure scaled down to the page width shrinks its labels with it. Legibility ou
 
 - Rendered labels must be at least about 5.5 pt. The PDF build reports figures whose labels fall below this size ([pdf-book.md](pdf-book.md)).
 - Limit a sequence diagram to about five participants. Split it by phase, or merge participants that always act together.
-- Lay out a chain of more than four or five steps from top to bottom rather than left to right.
+- Lay out a chain of more than four or five steps from top to bottom (`flowchart TB`) rather than left to right, and keep each flowchart to roughly 12 nodes.
 - Split a figure that is still too dense into an overview figure and one or more detail figures.
