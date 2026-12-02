@@ -38,7 +38,7 @@ Mention a strength only when it establishes a pattern worth reusing or offsets a
 - [ ] No hand-copied declarations, field lists, status codes, or error enumerations that the source or generated docs define. The entries that matter are explained, and the rest are linked.
 - [ ] Source links point to the default branch, or to a commit permalink only where the text depends on specific lines.
 - [ ] Claims are stated as facts. No prose quotes or attributes READMEs, design documents, commit messages, or code comments, and none narrates the research.
-- [ ] Claims a reader would act on that could not be verified are marked **Inferred** (not hedged with "likely" or "probably"); unverifiable claims that do not affect reader action are omitted.
+- [ ] Every claim is verified against source or by running the system, with no unverified claims or hedges ("likely", "probably").
 
 ## 4. Concepts ([concepts.md](concepts.md))
 
