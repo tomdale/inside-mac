@@ -1,6 +1,6 @@
 # Specify the behavioral contract
 
-A reference entry lets a reader predict what a call does without reading its implementation. Cover the public surface a builder calls, configures, or handles. Show each declaration, generated from source when the toolchain allows, and write by hand the semantics that the type system cannot express. [content.md](content.md) explains which lists to link to rather than copy.
+A reference entry lets a reader predict what a call does without reading its implementation. Cover the public surface a caller invokes, configures, or handles. Show each declaration, generated from source when the toolchain allows, and write by hand the semantics that the type system cannot express. [content.md](content.md) explains which lists to link to.
 
 ## Put shared rules before the entries
 
@@ -115,7 +115,7 @@ Report errors the way the interface does: typed exceptions, rejected promises, e
 - whether a retry is safe;
 - the recovery or alternative.
 
-Errors that propagate from an underlying layer belong to that layer. Link to its error definitions instead of copying a list that changes with each release.
+Errors that propagate from an underlying layer belong to that layer. Link to its error definitions; hand-copied lists go stale when releases change.
 
 ## Adapt the template to other surfaces
 
@@ -130,4 +130,4 @@ Errors that propagate from an underlying layer belong to that layer. Link to its
 - Link each entry to its best task example and to the concept it depends on ([architecture.md](architecture.md) covers cross-links).
 - Use a table for behavior that depends on a mode or an edge case.
 
-Document private machinery, such as internal fields, transport details, generated implementation files, or debug-only behavior, only when readers must interoperate with it. Label it unstable and name the supported abstraction.
+Document private machinery, such as internal fields, transport details, generated implementation files, or supported debug hooks, only when readers must interoperate with it. Label it unstable and link to the supported abstraction. Never document bugs, oversights, incomplete implementations, or security issues under this exception, because manuals describe intended behavior; flag them to the user with the repository and file path, offer to report or fix them, and continue.

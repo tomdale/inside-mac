@@ -53,23 +53,23 @@ The cover is a label set, not prose. Fill the four divs in this form:
 | `cover-kicker` | The series name (and volume number when part of a series), such as `Inside Acme` |
 | `cover-title` | The subject, concise and direct |
 | `cover-sub` | One short concrete noun phrase (roughly 6 to 12 words), sentence-cased, with no trailing period, answering "What is this system?" |
-| `cover-meta` | The snapshot month and year (or date), such as `November 2026` or `November 24, 2026` |
+| `cover-meta` | Publication month and year (or target release version), such as `November 2026` or `Version 2.4` |
 
 ```html
 <div class="cover-meta">November 2026</div>
 ```
 
-Record source commits and versions in the project's `README.md` or metadata file rather than on the cover or in the preface ([content.md](content.md)).
+Record source commits, versions, and verification details in the project's `README.md` or metadata file, keeping them off the cover and out of the preface ([content.md](content.md)).
 
 ## Layout
 
-- The trim size is 7.5 × 9.25 in, with symmetric `0.925in` horizontal margins for clean single-column PDF reading. For a two-sided bound print edition, add `@page :left` with mirrored inside/outside margins in `style.css`.
+- The trim size is 7.5 × 9.25 in, with symmetric `0.925in` horizontal margins for single-column PDF reading. For a two-sided bound print edition, add `@page :left` with mirrored inside/outside margins in `style.css`.
 - Body text is Palatino. Headings, tables, and running heads are Helvetica Neue. Code is Menlo.
 - Running heads show the chapter label on the left and the chapter title on the right, and are hidden on chapter-opening pages. Footers show the book title on the left and the page number on the right.
 - A chapter starts on the next page, which can be a left-hand page, so the book has fewer blank pages.
 - A page holds about 220 words of a typical technical chapter once code listings, tables, figures, and chapter openings are counted, which is useful when estimating page counts from drafts.
 
-Make visual changes in `style.css` rather than `build.mjs`. Change `@page size` and the margins together.
+Make visual changes in `style.css`, leaving `build.mjs` focused on document assembly. Change `@page size` and the margins together.
 
 ## Verify the output
 

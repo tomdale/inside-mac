@@ -7,7 +7,7 @@ Organize the material so that it works in two modes: read in order to learn, and
 Before drafting, write down:
 
 - the audience and the competence you assume ([content.md](content.md) sets the default);
-- the scope, and what the document deliberately leaves out;
+- the scope, and what the document excludes;
 - prerequisites: concepts, tools, permissions, and earlier chapters;
 - the environment: package or API version, runtime, platform, and support status;
 - outcomes: the tasks a reader can complete afterward;
@@ -107,16 +107,16 @@ Draft or revise the cover deck and preface after the chapters are settled. Front
 Keep the preface focused on orientation:
 
 - Route readers by concrete goal in the `What to Read` table, addressing the reader directly as "you."
-- In `What to Read` and `About This Book`, describe goals and preview chapters with concrete examples in terms the reader already has ("Chapter 5 shows how to add a per-route timeout") rather than template category nouns (`invariants`, `contracts`, `extension points`, `observed behavior`) or internal names not yet defined.
-- Record source commits, versions, and verification notes in the repository's `README.md` or metadata file so the preface stays focused on orientation. Include a concise rollout or flag note in the preface only when it changes which chapters a reader needs.
+- In `What to Read` and `About This Book`, describe goals and preview chapters with concrete examples in terms the reader already has ("Chapter 5 shows how to add a per-route timeout"), avoiding template category nouns (`invariants`, `contracts`, `extension points`, `observed behavior`) and internal terms not yet defined.
+- Record source commits, versions, and verification notes in the repository's `README.md` or metadata file so the preface stays focused on orientation. Mention a supported release feature or flag in the preface only when it changes which chapters a reader needs.
 - Keep appendixes limited to reader lookup material such as glossaries, error indexes, limits, configuration keys, and CLI summaries.
 
 ## Open every chapter with a roadmap
 
-Open every narrative, concept, task, and operating chapter in a book with a short opening paragraph followed by a bold-lead navigation roadmap before the first `##` heading. Pure lookup Reference chapters may omit the roadmap, and standalone single-task guides open with the task contract in [task-guides.md](task-guides.md). Use bold leads rather than `##` headings so roadmaps do not crowd the table of contents, in these three bands in order:
+Open every narrative, concept, task, and operating chapter in a book with a short opening paragraph followed by a bold-lead navigation roadmap before the first `##` heading. Pure lookup Reference chapters may omit the roadmap, and standalone single-task guides open with the task contract in [task-guides.md](task-guides.md). Use bold leads (`**...**`) so roadmaps do not crowd the table of contents, in these three bands in order:
 
-1. **Read this chapter if:** (required): trigger on what the reader's system, code, or service needs to do, or what failed, rather than vague experience levels like "you are new to X." Follow `**Read this chapter if:**` with two to four lowercase semicolon-separated bullets ending in a period, or a single sentence (`**Read this chapter first** if…` or `**Read this chapter if**…`) when there is one condition. Put notes about later chapters building on this chapter's terms in the opening paragraph, not in a bullet parenthetical.
-2. **Before you begin:** (optional): include only when the chapter relies on specific prior concepts beyond the book's introductory chapter. Write direct pointers naming the chapter and the concepts it introduces, using a bulleted list for two or more chapters.
+1. **Read this chapter if:** (required): trigger on what the reader's system, code, or service needs to do, or what failed, avoiding vague experience levels like "you are new to X." Follow `**Read this chapter if:**` with two to four lowercase semicolon-separated bullets ending in a period, or a single sentence (`**Read this chapter first** if…` or `**Read this chapter if**…`) when there is one condition. Put notes about later chapters building on this chapter's terms in the opening paragraph, not in a bullet parenthetical.
+2. **Before you begin:** (optional): include only when the chapter relies on specific prior concepts beyond the book's introductory chapter. Write direct pointers stating the chapter and the concepts it introduces, using a bulleted list for two or more chapters.
 3. **In this chapter you will:** (optional, for substantial multi-part chapters): follow `**In this chapter you will:**` with two to five concrete mechanisms and workflows in chapter order (lowercase semicolon-separated verb phrases ending in a period). State what the reader will predict, configure, or diagnose without repeating the opening paragraph. Omit on short chapters where the opening paragraph already states the scope.
 
 ```markdown
@@ -163,6 +163,6 @@ Confirm that:
 - an experienced reader can jump directly to a contract;
 - the common path appears before advanced variants;
 - each section is one kind of material, and the separation follows the unit chosen for this book;
-- no context essential to a section has been moved to another document;
+- each section keeps the context it depends on;
 - links form loops from concept to task to reference to recovery;
 - compatibility and support status are visible where a reader acts on them.

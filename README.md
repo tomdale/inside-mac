@@ -18,8 +18,7 @@ which version of Zustand it documents.
   <img src="examples/zustand/preview/04-figure.png" alt="Figure 1-1 from the Zustand guide: components and plain code reach the same store" width="45%">
 </p>
 
-[Read the PDF](<examples/zustand/Inside Zustand- State Management for React.pdf>) ·
-[Read the source](examples/zustand/src) · [Read the README](examples/zustand/README.md)
+Read the [PDF](<examples/zustand/Inside Zustand- State Management for React.pdf>), the [source](examples/zustand/src), or the [README](examples/zustand/README.md).
 
 [`examples/skills-cli`](examples/skills-cli) is a complete guide, written with this skill, to the [`skills`](https://github.com/vercel-labs/skills)
 CLI (the open agent skills ecosystem, `npx skills …`): three concept chapters, three task
@@ -32,8 +31,7 @@ was produced and which version and commit of `skills` it documents.
   <img src="examples/skills-cli/preview/04-figure.png" alt="Figure 3-1 from the skills CLI guide: symlink mode compared with copy mode" width="45%">
 </p>
 
-[Read the PDF](<examples/skills-cli/Inside Skills- Agent Skills and the skills CLI.pdf>) ·
-[Read the source](examples/skills-cli/src) · [Read the README](examples/skills-cli/README.md)
+Read the [PDF](<examples/skills-cli/Inside Skills- Agent Skills and the skills CLI.pdf>), the [source](examples/skills-cli/src), or the [README](examples/skills-cli/README.md).
 
 ## The skill
 

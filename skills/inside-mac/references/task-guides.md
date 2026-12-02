@@ -25,11 +25,11 @@ service stores it.
 For multipart or browser uploads, see …
 ```
 
-Name the supported versions and the final outcome. When the guide does not fit a reader's situation, name the guide they should use instead.
+State the supported versions and the final outcome. When the guide does not fit a reader's situation, link to the guide they should use.
 
 ## Present the smallest complete path
 
-Teach the lifecycle in order rather than isolated methods:
+Teach the lifecycle in order:
 
 1. Check availability or prerequisites.
 2. Initialize or authenticate.
@@ -75,8 +75,8 @@ Say which completion state each call reaches: here `upload()` resolves when the 
 Each primary example is:
 
 - copyable, with its imports, variable definitions, and required setup;
-- runnable under a named runtime and package version;
-- tested in CI, or labeled as pseudocode;
+- runnable under a stated runtime and package version;
+- verified against that runtime and package version (or labeled as pseudocode); keep test-harness details, capture commands, and CI logs in the repository README or build notes, outside the published book;
 - complete enough to show error handling and cleanup;
 - free of placeholder helpers, unless their definitions are linked;
 - followed by expected output or an observable verification step.

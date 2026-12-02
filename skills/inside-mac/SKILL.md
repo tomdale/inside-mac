@@ -13,7 +13,7 @@ Apple's *Inside Macintosh* (1985–1994) taught each part of the Macintosh syste
 |---|---|
 | Plan a book, documentation set, or chapter: structure, headings, roadmaps, cross-links | [architecture.md](references/architecture.md) |
 | Decide audience, depth, and what to include; work from code, READMEs, and design documents | [content.md](references/content.md) |
-| Write or repair prose: voice, modal verbs, callouts, readability, text that reads as generated | [voice-and-tone.md](references/voice-and-tone.md) |
+| Write or repair prose: voice, modal verbs, callouts, readability, machine-written patterns | [voice-and-tone.md](references/voice-and-tone.md) |
 | Explain a concept: mental model, vocabulary, lifecycle, figures | [concepts.md](references/concepts.md) |
 | Write a task guide, tutorial, or quickstart with examples | [task-guides.md](references/task-guides.md) |
 | Write reference entries for functions, types, commands, events, configuration, and errors | [api-reference.md](references/api-reference.md) |
@@ -30,8 +30,9 @@ Load every file the deliverable needs. Any drafting task needs `content.md` and 
 - Give each chapter kind a parallel heading grammar and name concept chapters directly after their subject.
 - Open the book with a two-column goal-to-chapter reading table, and open each narrative, concept, task, and operating chapter with a bold-lead roadmap (`Read this chapter if:`, optional `Before you begin:`, optional `In this chapter you will:`). Draft the cover deck and preface last, after the chapters settle.
 - Make behavior complete: guarantees and non-guarantees, completion states, ownership, errors and recovery, retry safety. Link to the declarations, inventories, and enumerations that source code or generated documentation define; hand-copied lists go stale.
-- Write what stays true as long as the design does. Implementation detail appears through links or a reference table when a reader must act on it, and transient detail stays out.
-- State verified facts in the document's own voice. Project READMEs, design documents, and code comments are sources of facts; the prose neither quotes them nor narrates the research. Verify every claim against source or by running the system, and omit any claim you cannot verify.
+- Write durable facts that hold as long as the design does. Put implementation detail behind links or in a reference table when a reader must act on it, and omit transient detail.
+- State verified facts in the document's own voice. Project READMEs, design documents, and code comments are sources of facts; the prose neither quotes them nor narrates the research. Verify every claim against source or by running the system, and omit any claim you cannot verify. Never emit epistemic labels, confidence badges (`**Inferred:**`, `**Unverified:**`, `**Observed:**`, `**Verified:**`, `**Finding:**`, `**Evidence:**`, `[!INFERRED]`), or non-verification narration in reader-facing text, because manuals state verified behavior without making readers grade claims.
+- Document intended behavior only. Unless the user explicitly asks to document a specific defect or security advisory, never document or mention behavior that is obviously a bug, oversight, incomplete implementation, or security issue as system behavior or a caveat, because doing so legitimizes defects or exposes vulnerabilities. When you encounter one in source, omit it from the documentation, flag it to the user with the repository and file path, offer to report or fix it, and continue with the documentation task.
 - Control length by removing repetition, boilerplate, stale detail, and enumerations that belong behind source links. Keep sentences whole, connectives explicit, and the reason behind each rule.
 - Put each warning at the point of danger, with the consequence and the safer alternative.
 - End a chapter after its last substantive section. An optional interface summary (names with links, or a generated inventory) may close a chapter or book; a prose recap never does.
@@ -47,6 +48,6 @@ Do not reproduce these features of the originals:
 - global result codes where typed errors, rejected promises, or exit statuses apply;
 - interfaces maintained by hand in several languages;
 - primary examples with omitted error handling, hedges about whether samples were tested, and disclaimers that samples are not for use;
-- compatibility caveats scattered through the prose instead of structured version metadata;
+- compatibility caveats scattered through the prose without structured version metadata;
 - paternalistic, gendered, moralizing, or vendor-universal language;
 - long linear prose where numbered steps, tables, links, or progressive disclosure serve the reader better.
