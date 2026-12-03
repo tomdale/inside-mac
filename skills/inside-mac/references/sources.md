@@ -29,7 +29,7 @@ Use this file to study the originals. Do not copy their wording into new documen
 | Introduces geometric shapes as the building blocks of the whole graphics model | *QuickDraw GX Graphics* (1994) | ~lines 1300–1310 |
 | States what a layout shape is for and, immediately, what it is not suited for | *QuickDraw GX Typography* (1994) | ~line 6350 |
 
-## Boundaries and explicit scope
+## Boundaries and candid scope
 
 | Technique | Source | Location |
 |---|---|---|
@@ -42,7 +42,7 @@ Use this file to study the originals. Do not copy their wording into new documen
 
 | Technique | Source | Location |
 |---|---|---|
-| Lists the minimal set of routines that most callers need | *Inside Macintosh, Volume I* (1985) | lines 5378–5379 |
+| Names the minimal set of routines that most callers need | *Inside Macintosh, Volume I* (1985) | lines 5378–5379 |
 | Opens task sections with a statement of the goal | *AOCE Service Access Modules* (1994) | lines 2494–2507 |
 | Gives an ordered preview of what a section will cover | *Inside Macintosh: Sound* (1994) | lines 4144–4153 |
 | Uses goal-first task headings and steps | *Macintosh Toolbox Essentials* (1992) | lines 1148–1160 |
@@ -83,7 +83,7 @@ Use this file to study the originals. Do not copy their wording into new documen
 | Glossary entries with "Compare" links between neighboring terms | *X-Ref: Glossary* (1994) | lines 49–51 |
 | Numbered senses for overloaded terms | *X-Ref: Glossary* (1994) | lines 3280–3292 |
 
-## Practices to modernize
+## Practices to modernize rather than copy
 
 | Aged practice | Source | Location |
 |---|---|---|

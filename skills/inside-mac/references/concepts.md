@@ -8,7 +8,7 @@ Answer these questions in the first screenful:
 
 - What problem does the system solve, and when should you use it?
 - Where does it sit in the larger system?
-- What does it not do?
+- What does it deliberately not do?
 - What is the smallest mental model that predicts its behavior?
 
 ```markdown
@@ -43,7 +43,7 @@ Introduce one abstraction at a time. Explain what a thing means before its repre
 Give each term a category, a distinction, and a consequence:
 
 ```markdown
-A **job** is a persisted request to perform work. Unlike a task, a job persists across
+A **job** is a persisted request to perform work. Unlike a task, a job survives
 worker restarts. The service can run a job more than once, so handlers must be
 idempotent.
 ```
@@ -86,7 +86,7 @@ Use a figure to show a relationship, a state, a sequence in time, or a transform
 - a before-and-after figure for mutation;
 - a table for comparing modes or alternatives.
 
-Give every figure a caption that states its lesson. "Figure 2-1: A job stays pending until a worker acknowledges it" teaches; "Figure 2-1: Job lifecycle" states only the topic. Follow the figure with the consequence for the reader, and give it alt text that conveys the same relationship. Do not encode a distinction, such as correct versus incorrect, through color alone.
+Give every figure a caption that states its lesson. "Figure 2-1: A job stays pending until a worker acknowledges it" teaches; "Figure 2-1: Job lifecycle" only names the topic. Follow the figure with the consequence for the reader, and give it alt text that conveys the same relationship. Do not encode a distinction, such as correct versus incorrect, through color alone.
 
 ### Keep figures legible on the page
 
@@ -94,5 +94,5 @@ A figure scaled down to the page width shrinks its labels with it. Legibility ou
 
 - Rendered labels must be at least about 5.5 pt. The PDF build reports figures whose labels fall below this size ([pdf-book.md](pdf-book.md)).
 - Limit a sequence diagram to about five participants. Split it by phase, or merge participants that always act together.
-- Lay out a chain of more than four or five steps from top to bottom (`flowchart TB`), and keep each flowchart to roughly 12 nodes.
+- Lay out a chain of more than four or five steps from top to bottom (`flowchart TB`) rather than left to right, and keep each flowchart to roughly 12 nodes.
 - Split a figure that is still too dense into an overview figure and one or more detail figures.

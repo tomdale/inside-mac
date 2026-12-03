@@ -1,10 +1,10 @@
 # Review the documentation as a system
 
-Audit both learning and lookup. Measure the draft against the rules in [SKILL.md](../SKILL.md) and the other reference files; this checklist lists what to look for, and the cited file holds the rule. Report each finding with its severity, the exact heading or passage, the impact on the reader, and a concrete repair.
+Audit both learning and lookup. Measure the draft against the rules in [SKILL.md](../SKILL.md) and the other reference files; this checklist names what to look for, and the cited file holds the rule. Report each finding with its severity, the exact heading or passage, the impact on the reader, and a concrete repair.
 
 ## Classify findings
 
-- **Blocking:** can cause insecure behavior, data loss, broken production code, or an unusable primary workflow; or includes any zero-tolerance blocker from [content.md](content.md) or [voice-and-tone.md](voice-and-tone.md).
+- **Blocking:** can cause insecure behavior, data loss, broken production code, or an unusable primary workflow.
 - **Major:** obscures the mental model, the contract, prerequisites, completion semantics, or the common path; or makes prose hard to follow.
 - **Minor:** harms consistency, scanning, navigation, or polish without changing likely outcomes.
 
@@ -13,7 +13,7 @@ Mention a strength only when it establishes a pattern worth reusing or offsets a
 ## 1. Reader contract ([architecture.md](architecture.md), [content.md](content.md))
 
 - [ ] Audience, assumed competence, scope, and exclusions are stated concretely, and prose addresses the reader directly as "you."
-- [ ] The preface routes readers with a two-column `What to Read` table (`When you are…` or `If you want to…` and `Read…`), using concrete reader goals in terms the reader already knows and avoiding template category nouns (`invariants`, `contracts`, `extension points`, `observed behavior`).
+- [ ] The preface routes readers with a two-column `What to Read` table (`When you are…` or `If you want to…` and `Read…`), using concrete reader goals in terms the reader already knows rather than template category nouns (`invariants`, `contracts`, `extension points`, `observed behavior`).
 - [ ] Every reading route matches the document's headings and lists every section each goal needs, including every reference or supporting section that workflow depends on.
 - [ ] Cover decks, `About This Book`, and chapter openings state the system's central purpose at high altitude without listing internal variants, union types, or adapters.
 - [ ] Applicable runtime, package or API version, platform, and support status are stated where readers act on them (Chapter 1, procedure setup, or reference metadata).
@@ -26,20 +26,19 @@ Mention a strength only when it establishes a pattern worth reusing or offsets a
 - [ ] Concept, task, and reference material are separated at the unit this book uses: inside each chapter when each chapter covers one subsystem, across chapters when one system spans the book.
 - [ ] Headings follow one parallel grammar per chapter kind: direct subject titles and parallel noun-phrase H2s in concept chapters, gerund H2s in task chapters, diagnostic topic H2s with symptom H3s in operating chapters, and short lookup nouns in reference chapters.
 - [ ] Optional or advanced scope is stated inline at the start of the section itself.
-- [ ] No section restates a model or contract defined in another section.
-- [ ] Chapters end after their last substantive section, or with an interface summary of linked names. Flag any prose recap.
+- [ ] No section restates the model or a contract that another section owns.
+- [ ] Chapters end after their last substantive section, or with an interface summary of linked names. A prose recap is a finding.
 - [ ] Length is controlled by cutting repetition, boilerplate, stale detail, and enumerations that belong behind source links, never by compressing prose.
 
 ## 3. Content and sources ([content.md](content.md))
 
-- [ ] Implementation detail appears only where it explains a contract, a correctness boundary, or an expected failure the caller handles.
-- [ ] Narrative holds durable content. Paths, identifiers, and constants appear as links or reference rows only where a reader acts on them.
-- [ ] Transient detail (rollouts, migrations in progress, date stamps, transient bugs) is absent. Any active supported migration, version requirement, or feature flag a reader must act on is stated inline with its supported version or flag and no editorial tracking tags.
+- [ ] Implementation detail appears only where it explains a contract, a correctness boundary, or a failure the caller handles.
+- [ ] Narrative carries durable content. Paths, names, and constants appear as links or reference rows only where a reader acts on them.
+- [ ] Transient detail is absent, apart from short "Current state" notes that name the version or date they describe and change what a reader does now.
 - [ ] No hand-copied declarations, field lists, status codes, or error enumerations that the source or generated docs define. The entries that matter are explained, and the rest are linked.
 - [ ] Source links point to the default branch, or to a commit permalink only where the text depends on specific lines.
 - [ ] Claims are stated as facts. No prose quotes or attributes READMEs, design documents, commit messages, or code comments, and none narrates the research.
-- [ ] Every claim is verified against source or by running the system, with no unverified claims, hedges ("likely", "probably"), non-verification narration, or epistemic labels and audit badges (`**Inferred:**`, `**Unverified:**`, `**Observed:**`, `**Verified:**`, `**Finding:**`, `**Evidence:**`, `[!INFERRED]`) (zero-tolerance).
-- [ ] No obvious bug, oversight, incomplete implementation, or security issue is documented or mentioned as system behavior or a caveat (unless the user explicitly asked to document that defect or advisory); any encountered in source are flagged to the user outside the document with repository and file path (zero-tolerance).
+- [ ] Every claim is verified against source or by running the system, with no unverified claims or hedges ("likely", "probably").
 
 ## 4. Concepts ([concepts.md](concepts.md))
 
@@ -52,11 +51,11 @@ Mention a strength only when it establishes a pattern worth reusing or offsets a
 
 ## 5. Tasks ([task-guides.md](task-guides.md))
 
-- [ ] Each heading states a reader goal, with preconditions and an observable outcome.
+- [ ] Each heading names a reader goal, with preconditions and an observable outcome.
 - [ ] Procedure-specific accounts, permissions, and versions appear right where the procedure begins.
 - [ ] Steps follow the lifecycle, and the first path uses the minimum useful interface.
 - [ ] Code includes setup, imports, realistic values, error handling, cleanup, and verification.
-- [ ] Examples are verified against the stated runtime and package versions or labeled as pseudocode; test-harness details, capture commands, and CI logs live in the repository README or build notes, outside the published book.
+- [ ] Examples are tested under named versions or labeled as pseudocode.
 - [ ] Prose after a listing explains decisions and invisible effects, not syntax.
 - [ ] Expected failures include recovery and retry safety, and variants follow the default path.
 
@@ -72,13 +71,12 @@ Mention a strength only when it establishes a pattern worth reusing or offsets a
 
 ## 7. Voice and readability ([voice-and-tone.md](voice-and-tone.md))
 
-- [ ] "Must," "should," "can," and "may" have distinct meanings.
+- [ ] "Must," "should," "can," and "may" carry distinct meanings.
 - [ ] Requirements state their reason or consequence, and caveats appear at the decision point.
-- [ ] Callouts match their meaning; each warning states the consequence and a safer action.
+- [ ] Callouts match their meaning; each warning names the consequence and a safer action.
 - [ ] Sentences read correctly the first time: no chained conditions, dropped connectives, or headings folded into bold run-in labels.
 - [ ] Prose paragraphs make one main claim (flag paragraphs over about 120 words to split by claim).
-- [ ] Zero-tolerance blockers from [voice-and-tone.md](voice-and-tone.md) (epistemic markers, audit framing, research narration, documented bugs, em dashes as pauses or reveals, self-certifying stance words, middle-dot chains) are absent; report any single occurrence.
-- [ ] Style habits from [voice-and-tone.md](voice-and-tone.md) (impression verbs, polish adjectives, indirect verbs, actorless passives, page tours, colon count lead-ins, stock vocabulary, and negative contrasts) do not accumulate; report clusters and repeated habits.
+- [ ] Generated-sounding patterns from voice-and-tone.md (including em dashes) do not accumulate. Report clusters and repeated habits; a single legitimate use is not a finding.
 - [ ] No promotion, blame, moralizing, or "simple" and "easy."
 
 ## 8. Navigation and accessibility ([architecture.md](architecture.md))
