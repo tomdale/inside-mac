@@ -57,7 +57,8 @@ section[class$="-start"] + p { font-size: 11pt; line-height: 1.4; }
 .roadmap-band { padding: 7.5pt 11.5pt; border-bottom: 0.45pt solid #e2e2e2; }
 .roadmap-band:last-child { border-bottom: 0; }
 .roadmap-band p { margin: 0; }
-.roadmap-band p > strong:first-child { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 8.6pt; font-weight: 700;
+.roadmap-band p + p { margin-top: 3pt; }
+.roadmap-band p > strong:first-child { font-family: "Helvetica Neue", Helvetica, sans-serif; font-size: 1em; font-weight: 700;
   color: #111; letter-spacing: -0.005em; }
 .roadmap-band ul, .roadmap-band ol { margin: 4pt 0 0; padding-left: 1.25em; list-style: square; }
 .roadmap-band li { margin: 0.16em 0; }

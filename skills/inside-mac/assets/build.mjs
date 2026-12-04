@@ -114,6 +114,8 @@ const marked = new Marked({
 
 const ROADMAP_BOLD =
   /^\*\*(Before you begin|Read this (?:chapter|appendix|part|section)|In this (?:chapter|appendix))\b/i;
+const ROADMAP_LABEL_ONLY =
+  /^\*\*(Before you begin|Read this (?:chapter|appendix|part|section) if|In this (?:chapter|appendix) you will):\*\*\s*$/i;
 
 // Group contiguous chapter-opening roadmap bands ("Read this chapter if:",
 // "Before you begin:", "In this chapter you will:", plus any list following
@@ -144,7 +146,11 @@ function wrapRoadmaps(tokens) {
       const prev = nonSpace[endNs].t;
       if (
         (next.type === 'paragraph' && ROADMAP_BOLD.test(next.raw.trim())) ||
-        (next.type === 'list' && prev.type === 'paragraph')
+        (next.type === 'list' && prev.type === 'paragraph') ||
+        (next.type === 'paragraph' &&
+          !ROADMAP_BOLD.test(next.raw.trim()) &&
+          prev.type === 'paragraph' &&
+          ROADMAP_LABEL_ONLY.test(prev.raw.trim()))
       ) {
         endNs++;
       } else {
@@ -159,7 +165,14 @@ function wrapRoadmaps(tokens) {
       const cur = nonSpace[k].t;
       out.push({ type: 'html', raw: '<div class="roadmap-band">\n', text: '<div class="roadmap-band">\n', block: true });
       out.push(cur);
-      if (k + 1 <= endNs && nonSpace[k + 1].t.type === 'list') out.push(nonSpace[++k].t);
+      if (
+        k + 1 <= endNs &&
+        (nonSpace[k + 1].t.type === 'list' ||
+          (nonSpace[k + 1].t.type === 'paragraph' &&
+            !ROADMAP_BOLD.test(nonSpace[k + 1].t.raw.trim())))
+      ) {
+        out.push(nonSpace[++k].t);
+      }
       out.push({ type: 'html', raw: '</div>\n', text: '</div>\n', block: true });
     }
     out.push({ type: 'html', raw: '</aside>\n', text: '</aside>\n', block: true });
